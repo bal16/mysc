@@ -47,12 +47,6 @@ export default {
         type: "image/png",
         purpose: "maskable",
       },
-      {
-        src: "/maskable_icon.png",
-        sizes: "1024x1024",
-        type: "image/png",
-        purpose: "maskable",
-      },
     ],
     screenshots: [
       {
