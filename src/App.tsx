@@ -3,6 +3,7 @@ import {
   Indicators,
   MainLayout,
   SettingsSheet,
+  FaqSheet,
   PWABadge,
   Onboarding,
 } from "@/components";
@@ -28,6 +29,7 @@ import { useState } from "react";
 
 function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isFaqOpen, setIsFaqOpen] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(
     () => !getOnboardingCompleted() || getShowOnboardingAgain()
   );
@@ -45,7 +47,10 @@ function App() {
   return (
     <div className="relative h-dvh overflow-hidden w-screen text-foreground">
       <ScoreProvider>
-        <MainLayout onOpenSettings={() => setIsModalOpen(true)} />
+        <MainLayout
+          onOpenSettings={() => setIsModalOpen(true)}
+          onOpenFaq={() => setIsFaqOpen(true)}
+        />
         <Indicators>
           <Indicator
             isSupported={wakeLock.isSupported}
@@ -71,6 +76,7 @@ function App() {
           haptics={haptics}
           onResetPreferences={resetPreferences}
         />
+        <FaqSheet isOpen={isFaqOpen} onClose={() => setIsFaqOpen(false)} />
         <PWABadge />
         {showOnboarding && (
           <Onboarding

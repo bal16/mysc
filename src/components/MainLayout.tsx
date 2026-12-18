@@ -6,9 +6,10 @@ import type { Team } from "@/types";
 
 interface MainLayoutProps {
   onOpenSettings: () => void;
+  onOpenFaq: () => void;
 }
 
-export const MainLayout = ({ onOpenSettings }: MainLayoutProps) => {
+export const MainLayout = ({ onOpenSettings, onOpenFaq }: MainLayoutProps) => {
   const { state, increase, decrease } = useContext(ScoreContext);
 
   const teams = useMemo(() => {
@@ -33,7 +34,7 @@ export const MainLayout = ({ onOpenSettings }: MainLayoutProps) => {
 
   return (
     <main className="relative flex h-full w-full font-brand portrait:flex-col landscape:flex-row">
-      <SpeedDialFAB onOpenSettings={onOpenSettings} />
+      <SpeedDialFAB onOpenSettings={onOpenSettings} onOpenFaq={onOpenFaq} />
       {teams.map((team) => (
         <ScoreBox
           key={team.id}

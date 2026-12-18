@@ -5,6 +5,7 @@ import {
   RiAddLine,
   RiCloseLine,
   RiSettingsLine,
+  RiQuestionLine,
   RiArrowLeftRightLine,
   RiResetLeftLine,
 } from "react-icons/ri";
@@ -12,9 +13,13 @@ import { clsx } from "clsx";
 
 interface SpeedDialFABProps {
   onOpenSettings: () => void;
+  onOpenFaq: () => void;
 }
 
-export const SpeedDialFAB = ({ onOpenSettings }: SpeedDialFABProps) => {
+export const SpeedDialFAB = ({
+  onOpenSettings,
+  onOpenFaq,
+}: SpeedDialFABProps) => {
   const { swap, reset } = useContext(ScoreContext);
   const [isExpanded, setIsExpanded] = useState(false);
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
@@ -24,6 +29,11 @@ export const SpeedDialFAB = ({ onOpenSettings }: SpeedDialFABProps) => {
   const handleSettings = () => {
     close();
     onOpenSettings();
+  };
+
+  const handleFaq = () => {
+    close();
+    onOpenFaq();
   };
 
   const handleSwap = () => {
@@ -77,6 +87,22 @@ export const SpeedDialFAB = ({ onOpenSettings }: SpeedDialFABProps) => {
           >
             <RiSettingsLine className="w-5 h-5" />
             <span className="text-sm font-medium">Settings</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleFaq}
+            aria-label="Open About and FAQ"
+            className={clsx(
+              "flex items-center gap-2 rounded-full bg-surface text-foreground border border-border/50",
+              "shadow-md backdrop-blur-md px-4 h-11",
+              "hover:bg-muted hover:scale-105 active:scale-95",
+              "transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]",
+              "focus:outline-none focus:ring-2 focus:ring-primary/20"
+            )}
+          >
+            <RiQuestionLine className="w-5 h-5" />
+            <span className="text-sm font-medium">About &amp; FAQ</span>
           </button>
 
           <button

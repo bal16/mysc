@@ -1,4 +1,5 @@
 export * from "./ConfirmResetModal";
+export * from "./FaqSheet";
 export * from "./HapticsToggle";
 export * from "./Indicator";
 export * from "./Indicators";
