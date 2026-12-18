@@ -28,8 +28,9 @@
     <title>mysc. | Fast Badminton Score Counter for Every Game</title>
     <meta
       name="description"
-      content="A fast, simple badminton score counter for casual matches, short games, and easy scorekeeping on every device."
+      content="Free score counter for badminton, ping pong, and other short games. Tap to add points, track every rally, and play offline — no sign-up needed."
     />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta
       name="google-site-verification"
       content="_8yYa7KYYQgP4bVxXP4bdprWFaSpFUUcF4VroA-sV-Y"
@@ -44,7 +45,7 @@
     />
     <meta
       property="og:description"
-      content="A fast, simple badminton score counter for casual matches, short games, and easy scorekeeping on every device."
+      content="Free score counter for badminton, ping pong, and other short games. Tap to add points, track every rally, and play offline — no sign-up needed."
     />
     <meta property="og:image" content="%VITE_APP_URL%/og-image.png" />
     <meta
@@ -64,7 +65,7 @@
     />
     <meta
       name="twitter:description"
-      content="A fast, simple badminton score counter for casual matches, short games, and easy scorekeeping on every device."
+      content="Free score counter for badminton, ping pong, and other short games. Tap to add points, track every rally, and play offline — no sign-up needed."
     />
     <meta name="twitter:image" content="%VITE_APP_URL%/og-image.png" />
     <meta name="twitter:image:alt" content="mysc. badminton score counter" />
@@ -75,15 +76,44 @@
           {
             "@type": "WebSite",
             "name": "mysc.",
-            "url": "%VITE_APP_URL%"
+            "url": "%VITE_APP_URL%",
+            "inLanguage": "en"
           },
           {
             "@type": "WebApplication",
             "name": "mysc.",
             "url": "%VITE_APP_URL%",
-            "description": "A fast, simple badminton score counter for casual matches, short games, and easy scorekeeping on every device.",
+            "description": "Free score counter for badminton, ping pong, and other short games. Tap to add points, track every rally, and play offline — no sign-up needed.",
             "applicationCategory": "GameApplication",
-            "operatingSystem": "Web"
+            "operatingSystem": "Web",
+            "inLanguage": "en",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@type": "Organization",
+              "name": "mysc.",
+              "url": "%VITE_APP_URL%",
+              "logo": "%VITE_APP_URL%/logo.svg"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "mysc.",
+              "url": "%VITE_APP_URL%",
+              "logo": "%VITE_APP_URL%/logo.svg"
+            },
+            "screenshot": [
+              "%VITE_APP_URL%/screenshots/light-origin.webp",
+              "%VITE_APP_URL%/screenshots/dark-origin.webp"
+            ],
+            "featureList": [
+              "Tap either side to add points to Team A or Team B",
+              "Adjust scores and points per tap in settings",
+              "Swap sides and reset the score",
+              "Works offline after first load as an installable web app"
+            ]
           }
         ]
       }
